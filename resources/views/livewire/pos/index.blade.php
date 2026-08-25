@@ -1,6 +1,6 @@
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start w-full max-w-full">
     <!-- Left Column: Catalog Selector & search (2/3 width) -->
-    <div class="lg:col-span-2 space-y-6">
+    <div class="lg:col-span-2 space-y-6 lg:max-h-[calc(100vh-140px)] lg:overflow-y-auto lg:pr-3">
         <!-- Tab Control & Search Catalog Bar -->
         <div class="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-sm space-y-4">
             <!-- Catalog Tab toggles -->
@@ -174,7 +174,7 @@
     </div>
 
     <!-- Right Column: Checkout Billing cart (1/3 width) -->
-    <div class="space-y-6">
+    <div class="space-y-6 lg:sticky lg:top-0 lg:max-h-[calc(100vh-140px)] lg:overflow-y-auto lg:pr-1">
         <form wire:submit="submitCheckout" class="bg-white border border-neutral-200/80 rounded-xl p-5 shadow-sm space-y-6">
             @csrf
 
@@ -562,8 +562,27 @@
             </div>
         </div>
 
-        <!-- Print-specific Overrides Styling -->
+        <!-- Print-specific Overrides & Custom Scrollbar Styling -->
         <style>
+            /* Custom thin scrollbar for POS columns to keep it premium and clean */
+            .lg\:overflow-y-auto {
+                scrollbar-width: thin;
+                scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+            }
+            .lg\:overflow-y-auto::-webkit-scrollbar {
+                width: 6px;
+            }
+            .lg\:overflow-y-auto::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            .lg\:overflow-y-auto::-webkit-scrollbar-thumb {
+                background-color: rgba(0, 0, 0, 0.15);
+                border-radius: 10px;
+            }
+            .lg\:overflow-y-auto::-webkit-scrollbar-thumb:hover {
+                background-color: rgba(0, 0, 0, 0.3);
+            }
+
             @media print {
                 body * {
                     visibility: hidden;
