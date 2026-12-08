@@ -57,7 +57,8 @@
             <!-- Services list -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 @forelse($services as $serv)
-                    <div class="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-sm hover:shadow transition-all hover:scale-[1.01] flex flex-col justify-between">
+                    <div wire:click="addToCart('service', {{ $serv->id }})"
+                        class="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-sm hover:shadow transition-all hover:scale-[1.01] flex flex-col justify-between cursor-pointer active:scale-[0.99] select-none">
                         <div>
                             <div class="flex justify-between items-start gap-2">
                                 <h4 class="font-extrabold text-neutral-900 text-sm leading-snug">{{ $serv->name }}</h4>
@@ -71,7 +72,7 @@
 
                         <div class="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between">
                             <span class="font-black text-neutral-900 text-sm">Rp {{ number_format($serv->price, 0, ',', '.') }}</span>
-                            <button wire:click="addToCart('service', {{ $serv->id }})"
+                            <button type="button"
                                 class="px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs rounded-lg transition-all flex items-center gap-1">
                                 Add +
                             </button>
@@ -87,7 +88,8 @@
             <!-- Products list -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 @forelse($products as $prod)
-                    <div class="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-sm hover:shadow transition-all hover:scale-[1.01] flex flex-col justify-between">
+                    <div @if($prod->stock > 0) wire:click="addToCart('product', {{ $prod->id }})" @endif
+                        class="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-sm hover:shadow transition-all hover:scale-[1.01] flex flex-col justify-between {{ $prod->stock > 0 ? 'cursor-pointer active:scale-[0.99] select-none' : 'opacity-60 cursor-not-allowed' }}">
                         <div>
                             <div class="flex justify-between items-start gap-2">
                                 <div>
@@ -112,7 +114,7 @@
 
                         <div class="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between">
                             <span class="font-black text-neutral-900 text-sm">Rp {{ number_format($prod->selling_price, 0, ',', '.') }}</span>
-                            <button wire:click="addToCart('product', {{ $prod->id }})"
+                            <button type="button"
                                 {{ $prod->stock <= 0 ? 'disabled' : '' }}
                                 class="px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 disabled:bg-neutral-150 disabled:text-neutral-400 text-white font-bold text-xs rounded-lg transition-all flex items-center gap-1 disabled:cursor-not-allowed">
                                 Add +
